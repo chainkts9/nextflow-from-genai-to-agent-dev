@@ -22,13 +22,13 @@ class Program
         string projectEndpoint = configuration["PROJECT_ENDPOINT"] ?? "";
         string modelDeployment = configuration["MODEL_DEPLOYMENT_NAME"] ?? "gpt-4o";
 
-        // Display the data to be analyzed
+        // Display the data to be analyzed อ่านไฟล์ data.txt
         string filePath = Path.Combine(Directory.GetCurrentDirectory(), "data.txt");
         string data = File.ReadAllText(filePath) + "\n";
         Console.WriteLine(data);
 
 
-        // Connect to the Agent client
+        // Connect to the Agent client เชื่อมต่อกับ Agent client (foundry)
         PersistentAgentsClient agentClient = new(projectEndpoint, new DefaultAzureCredential());
 
 
@@ -151,7 +151,7 @@ class Program
 
 
         // Clean up
-        await agentClient.Threads.DeleteThreadAsync(thread.Value.Id);
+        //await agentClient.Threads.DeleteThreadAsync(thread.Value.Id);
         await agentClient.Administration.DeleteAgentAsync(agent.Value.Id);
 
 
